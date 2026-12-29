@@ -1,0 +1,91 @@
+/* org.css 仅在打印时引入。浏览器中关闭默认页眉和页脚。 */
+@page {
+  size: A4 portrait;
+  margin: 20mm 18mm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font: 9pt Arial, sans-serif;
+    color: #64748b;
+  }
+}
+
+/* 解除网页缩放和最小宽度，让正文适应纸张。 */
+html:root { zoom: 1; }
+html body { background: white; }
+body #content {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #202a35;
+  font: 11pt/1.65 "PingFang SC", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+#nav-btn, #top-btn, #label-postamble-menu, #postamble,
+#table-of-contents, .code-line, #content::before, #content::after,
+#content :is(h2, h3, h4, h5, h6, hr)::before {
+  display: none !important;
+}
+
+#content :is(h1, h2, h3, h4, h5, h6) {
+  break-after: avoid;
+  color: #1a3b57;
+  background: none;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1.2em 0 0.45em;
+}
+#content h1 {
+  margin-top: 0;
+  font-size: 21pt;
+  padding: 0 0 8pt;
+  border-image: none;
+  border-bottom: 1pt solid #224663;
+}
+#content h2 { font-size: 16pt; }
+#content h3 { font-size: 13pt; }
+#content :is(h4, h5, h6) { font-size: 11pt; }
+#content p { widows: 3; orphans: 3; }
+#content a { color: #21445f; }
+#content code { background: none; padding: 0; font-size: 9pt; }
+.page-break { break-before: page; }
+
+/* Org 行号和 Pandoc 高亮容器都要允许跨页，长命令保留缩进并折行。 */
+#content :is(.org-src-container, div.sourceCode) {
+  display: block;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  padding: 0;
+}
+#content pre {
+  overflow: visible;
+  max-height: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  border-left: 2pt solid #9aafbd;
+  padding: 4pt 8pt;
+  margin: 6pt 0 10pt;
+}
+#content pre, #content pre * {
+  color: #212936 !important;
+  background: none !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 9pt/1.48 SFMono, monospace;
+}
+
+#content table { width: 100%; overflow: visible; }
+#content :is(th, td) { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+#content thead { display: table-header-group; }
+#content :is(figure, .figure, tr) { break-inside: avoid; }
+#content img {
+  max-width: 100%;
+  max-height: 225mm;
+  height: auto;
+  object-fit: contain;
+  box-shadow: none;
+}

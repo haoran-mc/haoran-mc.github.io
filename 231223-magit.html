@@ -1,21 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-02-26 Thu 09:34 -->
+<!-- 2026-12-11 Fri 20:05 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MAGIT</title>
 <meta name="generator" content="Org Mode" />
 <link rel='shortcut icon' href='assets/favicon.ico' type='image/x-icon' />
-          <link rel='stylesheet' href='css/org.css' type='text/css' />
-          <script type='module' src='js/main.js' defer></script>
+                     <link rel='stylesheet' href='css/org.css' type='text/css' />
+                     <script type='module' src='js/main.js' defer></script>
 </head>
 <body>
 <div id="content" class="content">
 <h1 class="title">MAGIT</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgf04f3ef">分支 Branch</a></li>
+<li><a href="#orgf29958b">提交 Commit</a></li>
+<li><a href="#org93e896b">Ediff 左右对比</a></li>
+<li><a href="#orga6369ae">在状态页看改动</a></li>
+<li><a href="#org6480c7b">查历史和看分支差异 Log</a></li>
+<li><a href="#org85c3e67">切分支、同步远端和暂存现场</a></li>
+<li><a href="#org992f344">暂存</a></li>
+<li><a href="#org06f2d84">blame</a></li>
+</ul>
+</div>
+</div>
 <p>
 Magit is a complete text-based user interface to Git in Emacs.<br>
 </p>
+
+
+
+<div id="outline-container-orgf04f3ef" class="outline-2">
+<h2 id="orgf04f3ef">分支 Branch</h2>
+<div class="outline-text-2" id="text-orgf04f3ef">
+<ul class="org-ul">
+<li><code>b b</code> 选择并切换到已有分支；<br></li>
+<li><code>b c</code> 从指定起点新建分支并切过去；<br></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orgf29958b" class="outline-2">
+<h2 id="orgf29958b">提交 Commit</h2>
+<div class="outline-text-2" id="text-orgf29958b">
+<ul class="org-ul">
+<li>刚提交完发现漏了几行，先把几行暂存，用 <code>c e</code> 补进最近一次 commit，沿用原提交说明；<br></li>
+<li><code>c w</code> 改写最近一次 commit；<br></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org93e896b" class="outline-2">
+<h2 id="org93e896b">Ediff 左右对比</h2>
+<div class="outline-text-2" id="text-org93e896b">
+<ul class="org-ul">
+<li>某个改动块上按小写 <code>e</code> 使用 Ediff 对比修改；<br></li>
+<li><code>E u</code> 看未暂存改动，左边是暂存区里的版本，右边是工作区版本；<br></li>
+<li><code>E i</code> 看已暂存改动，左边是 HEAD，右边是暂存区里的版本；<br></li>
+<li><code>E w</code> 看文件相对 HEAD 的全部改动，左边是 HEAD，右边是工作区版本；<br></li>
+</ul>
+
+<p>
+同一个文件可能同时出现在 Staged changes 和 Unstaged changes 里。想知道这个文件在下一次 commit 里会变成什么样，用 E i。想看从上次 commit 到现在总共改了什么，用 E w。<br>
+</p>
+</div>
+</div>
+
+<div id="outline-container-orga6369ae" class="outline-2">
+<h2 id="orga6369ae">在状态页看改动</h2>
+<div class="outline-text-2" id="text-orga6369ae">
+<ul class="org-ul">
+<li><code>d s</code> 单独看一遍这次准备提交的内容；<br></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org6480c7b" class="outline-2">
+<h2 id="org6480c7b">查历史和看分支差异 Log</h2>
+<div class="outline-text-2" id="text-org6480c7b">
+<ul class="org-ul">
+<li><code>l l</code> 看当前分支的提交历史。光标停在某个 commit 上按 RET，查看那次提交的说明和 diff；<br></li>
+<li>只想查手头这个文件时，从文件缓冲区运行 <code>M-x magit-log-buffer-file</code> ，直接看改过它的提交。<br></li>
+<li><code>d r</code> 可以比较两个 Git 引用。比如在功能分支上输入 main&#x2026;HEAD，看到的是从共同祖先到当前分支 HEAD 的改动，适合提交 PR 前过一遍；<br></li>
+<li>只差几行上下文时，在 diff 里按 + 增加上下文，按 - 减少，按 0 恢复默认。<br></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org85c3e67" class="outline-2">
+<h2 id="org85c3e67">切分支、同步远端和暂存现场</h2>
+<div class="outline-text-2" id="text-org85c3e67">
+<ul class="org-ul">
+<li><code>f u</code> 从当前分支的 upstream 抓取更新。只想先看看远端有什么变化，用 fetch；<br></li>
+<li><code>F u</code> 把 upstream 的改动整合进当前分支；<br></li>
+<li><code>P u</code> 把当前分支推到它的 upstream；<br></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org992f344" class="outline-2">
+<h2 id="org992f344">暂存</h2>
+<div class="outline-text-2" id="text-org992f344">
+<ul class="org-ul">
+<li><code>z z</code> 把已暂存和未暂存的改动一起存进 stash。要带上未跟踪的新文件，先在 z 菜单里勾选 -u；<br></li>
+<li><code>z a</code> 恢复并保留 stash，或者用 <code>z p</code> 恢复并在成功后移除 stash；<br></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org06f2d84" class="outline-2">
+<h2 id="org06f2d84">blame</h2>
+<div class="outline-text-2" id="text-org06f2d84">
+<ul class="org-ul">
+<li><code>C-c g f b</code> ，或运行 M-x magit-blame-addition。Magit 展示每段代码最后一次被哪个 commit 改动；<br></li>
+<li>RET 查看光标所在行对应的 commit 和完整 diff；<br></li>
+<li>b 回到这次修改之前的文件版本，继续 blame；<br></li>
+<li>n / p 跳到下一段 / 上一段 blame 区块，q 退出；<br></li>
+</ul>
+
+
+<ul class="org-ul">
+<li><code>C-x v g</code> vc-annotate 可以通过颜色展示文件哪些行新、哪些行老；<br></li>
+</ul>
+</div>
+</div>
 </div>
 </body>
 </html>
