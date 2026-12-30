@@ -1,0 +1,101 @@
+/* 悬停缩略横线，从右侧滑出完整目录 */
+#toc-preview,
+#table-of-contents {
+  position: fixed;
+  top: 32px;
+  right: 12px;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+#toc-preview {
+  width: 64px;
+  max-height: calc(84vh - 74px);
+  overflow: hidden;
+  padding: 8px;
+}
+
+#toc-preview span {
+  display: block;
+  margin-left: auto;
+  height: 13px;
+  background: linear-gradient(#aaa8, #aaa8) right center / 100% 3px no-repeat;
+}
+
+@media print {
+  #toc-preview { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #table-of-contents { transition: transform 220ms ease-out; }
+}
+
+#toc-preview:not(:hover) + #table-of-contents:not(:hover, :has(#pin-table-of-contents[aria-pressed="true"])) {
+  transform: translateX(calc(100% + 12px));
+}
+
+#table-of-contents {
+  width: clamp(230px, 18vw, 300px);
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #ddd;
+  font: 14px/1.5 "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+}
+
+#table-of-contents h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+#table-of-contents h2::before {
+  content: none;
+}
+
+#pin-table-of-contents {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: url("../assets/pin16.svg") center no-repeat;
+  opacity: 0.45;
+  cursor: pointer;
+}
+
+#pin-table-of-contents:hover,
+#pin-table-of-contents[aria-pressed="true"] {
+  opacity: 1;
+}
+
+#pin-table-of-contents[aria-pressed="true"] {
+  transform: rotate(45deg);
+}
+
+#text-table-of-contents {
+  max-height: calc(84vh - 90px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#text-table-of-contents ul {
+  margin: 0;
+  list-style: none;
+}
+
+#text-table-of-contents ul ul {
+  margin-left: 1em;
+}
+
+#text-table-of-contents a {
+  display: block;
+  padding: 3px 0;
+  color: #333;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#text-table-of-contents a:hover {
+  color: #0000cc;
+  text-decoration: underline;
+}

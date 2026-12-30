@@ -9,52 +9,36 @@ import {
 $('body').append(`<div id="nav-btn" onclick="location.href = './index.html'">IDX ←</div>`);
 $('body').append(`<div id="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">TOP ↑</div>`);
 
-// Init after, table-of-contents
-$(function () {
-	$('#table-of-contents > h2').wrap('<div id="header-table-of-contents"/>');
-	$('#table-of-contents').append('<div id="footer-table-of-contents"/>');
-	$('#header-table-of-contents').append('<div id="pin-table-of-contents"><img src="./assets/pin16.svg"/></div>');
-
-	$('#pin-table-of-contents').click(toggleTableOfContentsPin);
-});
-
-// div.table-oof-contents
-// 		div.header-table-of-contents
-// 		    h2
-// 				pin-table-of-contents
-//    div.text-table-of-contents
-let isPin = false;
-if (Boolean(localStorage.getItem('isPin'))) {
-	toggleTableOfContentsPin();
-}
-function toggleTableOfContentsPin() {
-	if (!isPin) {
-		// ^ Switch to pin
-		$(function () {
-			$('#pin-table-of-contents').addClass('clockwise');
-		});
-		$('#table-of-contents').css('left', '0');
-		$('#table-of-contents').css('opacity', '1');
-		$('#table-of-contents').off('mouseenter mouseleave');
-		isPin = true;
-		localStorage.setItem('isPin', isPin);
-	} else {
-		// ^ to unpin
-		$('#pin-table-of-contents').removeClass('clockwise');
-		$('#table-of-contents').css('left', '-16%');
-		$('#table-of-contents').css('opacity', '0');
-		$('#table-of-contents').hover(function () {
-			$(this).css('left', '0');
-			$(this).css('opacity', '1');
-		}, function () {
-			$(this).css('left', '-16%');
-			$(this).css('opacity', '0');
-		});
-		isPin = false;
-		localStorage.removeItem('isPin');
+// 悬停缩略横线展开目录，固定状态跨页面保留
+const tocTitle = document.querySelector('#table-of-contents > h2');
+if (tocTitle) {
+	const toc = tocTitle.parentElement;
+	const preview = document.createElement('div');
+	preview.id = 'toc-preview';
+	preview.setAttribute('aria-hidden', 'true');
+	for (const link of toc.querySelectorAll('li > a')) {
+		const line = document.createElement('span');
+		const depth = $(link).parentsUntil(toc, 'ul').length;
+		line.style.width = Math.max(12, 60 - depth * 12) + 'px';
+		preview.append(line);
 	}
-}
+	toc.before(preview);
 
+	const pin = document.createElement('button');
+	pin.id = 'pin-table-of-contents';
+	pin.type = 'button';
+	pin.title = '固定目录';
+	tocTitle.append(pin);
+
+	let pinned = localStorage.getItem('isPin') === 'true';
+	pin.ariaPressed = String(pinned);
+	pin.addEventListener('click', () => {
+		pinned = !pinned;
+		pin.ariaPressed = String(pinned);
+		if (pinned) localStorage.setItem('isPin', 'true');
+		else localStorage.removeItem('isPin');
+	});
+}
 
 // Calculate the scroll top distance.
 $(window).scroll(() => scrollToTop($('#top-btn')[0]));
