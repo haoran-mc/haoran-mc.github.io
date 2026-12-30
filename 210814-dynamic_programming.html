@@ -1,36 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2023-11-10 Fri 00:43 -->
+<!-- 2026-12-30 Wed 12:53 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>动态规划</title>
-<meta name="author" content="Haoran Liu" />
 <meta name="generator" content="Org Mode" />
-<link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon" />
-           <link rel="stylesheet" href="css/org.css" type="text/css"  />
-           <script type="module" src="js/main.js" defer></script>
-<script type="text/x-mathjax-config">
-    MathJax.Hub.Config({
-        displayAlign: "center",
-        displayIndent: "0em",
-
-        "HTML-CSS": { scale: 100,
-                        linebreaks: { automatic: "false" },
-                        webFont: "TeX"
-                       },
-        SVG: {scale: 100,
-              linebreaks: { automatic: "false" },
-              font: "TeX"},
-        NativeMML: {scale: 100},
-        TeX: { equationNumbers: {autoNumber: "AMS"},
-               MultLineWidth: "85%",
-               TagSide: "right",
-               TagIndent: ".8em"
-             }
-});
-</script>
-<script src="MathJax/cdn.bootcdn.net/ajax/libs/mathjax/3.1.2/es5/tex-mml-chtml.min.js"></script>
+<link rel='shortcut icon' href='assets/favicon.ico' type='image/x-icon' />
+   <link rel='stylesheet' href='css/org.css' type='text/css' />
+   <script type='module' src='js/main.js' defer></script>
+<script type='text/x-mathjax-config'>
+                                   MathJax.Hub.Config({
+                                     displayAlign: 'center',
+                                     displayIndent: '0em',
+                                     'HTML-CSS': {
+                                       scale: 1.0,
+                                       webFont: 'mathjax-modern'
+                                     },
+                                     SVG: {
+                                       scale: 1.0,
+                                       font: 'mathjax-modern'
+                                     },
+                                     NativeMML: {
+                                       scale: 1.0
+                                     },
+                                     TeX: {
+                                       equationNumbers: {
+                                         autoNumber: 'ams'
+                                       },
+                                       MultLineWidth: '85%',
+                                       TagSide: 'right',
+                                       TagIndent: '.8em'
+                                     }
+                                   });
+                                 </script>
+                                 <script id='MathJax-script'async src='MathJax/cdn.bootcdn.net/ajax/libs/mathjax/3.1.2/es5/tex-mml-chtml.min.js'></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -39,26 +43,26 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org728dfd2">记忆化搜索 - 引出动态规划</a></li>
-<li><a href="#orgbfb8a22">背包 DP</a></li>
-<li><a href="#org6733870">区间 DP</a></li>
-<li><a href="#org93b66a9">DAG 上的 DP</a></li>
-<li><a href="#org8cc07bb">树形 DP</a></li>
-<li><a href="#org24ad377">状压 DP</a></li>
-<li><a href="#org1c1dcf3">数位 DP</a></li>
-<li><a href="#org10f9fba">插头 DP</a></li>
-<li><a href="#org22eb480">计数 DP</a></li>
-<li><a href="#org2198a8c">动态 DP</a></li>
-<li><a href="#orgcddad54">概率 DP</a></li>
-<li><a href="#org55d2677">DP 优化</a></li>
+<li><a href="#org738a84a">记忆化搜索 - 引出动态规划</a></li>
+<li><a href="#org6c27c1b">背包 DP</a></li>
+<li><a href="#org233233d">区间 DP</a></li>
+<li><a href="#orgf8a9660">DAG 上的 DP</a></li>
+<li><a href="#org5d973ea">树形 DP</a></li>
+<li><a href="#orgb50c9cd">状压 DP</a></li>
+<li><a href="#org5f99eb4">数位 DP</a></li>
+<li><a href="#org742f009">插头 DP</a></li>
+<li><a href="#org1561fb7">计数 DP</a></li>
+<li><a href="#org7ab5d5f">动态 DP</a></li>
+<li><a href="#orgf7ff158">概率 DP</a></li>
+<li><a href="#orgeb3fd68">DP 优化</a></li>
 </ul>
 </div>
 </div>
 
 
-<div id="outline-container-org728dfd2" class="outline-2">
-<h2 id="org728dfd2">记忆化搜索 - 引出动态规划</h2>
-<div class="outline-text-2" id="text-org728dfd2">
+<div id="outline-container-org738a84a" class="outline-2">
+<h2 id="org738a84a">记忆化搜索 - 引出动态规划</h2>
+<div class="outline-text-2" id="text-org738a84a">
 <blockquote>
 <p>
 山洞里有 \(M\) 株不同的草药，采每一株都需要一些时间 \(t_i\)，每一株也有它自身的价值 \(v_i\)。给你一段时间 \(T\)，在这段时间里，你可以采到一些草药。让采到的草药的总价值最大。<br>
@@ -75,32 +79,32 @@
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span style="color: #FFE9AA;">cost</span> = [0] * (100 + 5) <span style="color: #565575;"># </span><span style="color: #565575;">&#37319;&#25688;&#33609;&#33647;&#30340;&#26102;&#38388;</span>
-<span style="color: #FFE9AA;">get</span> = [0] * (100 + 5) <span style="color: #565575;"># </span><span style="color: #565575;">&#33609;&#33647;&#30340;&#20215;&#20540;</span>
+<pre class="src src-python"><span class="org-variable-name">cost</span> <span class="org-operator">=</span> [0] <span class="org-operator">*</span> (100 <span class="org-operator">+</span> 5) <span class="org-comment-delimiter"># </span><span class="org-comment">&#37319;&#25688;&#33609;&#33647;&#30340;&#26102;&#38388;</span>
+<span class="org-variable-name">get</span> <span class="org-operator">=</span> [0] <span class="org-operator">*</span> (100 <span class="org-operator">+</span> 5) <span class="org-comment-delimiter"># </span><span class="org-comment">&#33609;&#33647;&#30340;&#20215;&#20540;</span>
 
-<span style="color: #FFE9AA;">res</span>, <span style="color: #FFE9AA;">T</span>, <span style="color: #FFE9AA;">M</span> = 0, 0, 0
+<span class="org-variable-name">res</span>, <span class="org-variable-name">T</span>, <span class="org-variable-name">M</span> <span class="org-operator">=</span> 0, 0, 0
 
-<span style="color: #565575;"># </span><span style="color: #565575;">&#20934;&#22791;&#36873;&#31532;&#20960;&#20010;&#29289;&#21697;&#12289;&#21097;&#20313;&#30340;&#26102;&#38388;&#12289;&#24050;&#32463;&#33719;&#24471;&#30340;&#20215;&#20540;</span>
-<span style="color: #FF8080;">def</span> <span style="color: #C991E1;">dfs</span>(pos, tleft, value):
-    <span style="color: #FF8080;">global</span> res, T, M
-    <span style="color: #FF8080;">if</span> tleft &lt; 0:
-        <span style="color: #FF8080;">return</span>
-    <span style="color: #FF8080;">if</span> pos == M:
-        res = <span style="color: #C991E1;">max</span>(res, value)
-        <span style="color: #FF8080;">return</span>
-    dfs(pos + 1, tleft, value)
-    dfs(pos + 1, tleft - cost[pos], value + get[pos])
+<span class="org-comment-delimiter"># </span><span class="org-comment">&#20934;&#22791;&#36873;&#31532;&#20960;&#20010;&#29289;&#21697;&#12289;&#21097;&#20313;&#30340;&#26102;&#38388;&#12289;&#24050;&#32463;&#33719;&#24471;&#30340;&#20215;&#20540;</span>
+<span class="org-keyword">def</span> <span class="org-function-name">dfs</span>(pos, tleft, value):
+    <span class="org-keyword">global</span> res, T, M
+    <span class="org-keyword">if</span> tleft <span class="org-operator">&lt;</span> 0:
+        <span class="org-keyword">return</span>
+    <span class="org-keyword">if</span> pos <span class="org-operator">==</span> M:
+        <span class="org-variable-name">res</span> <span class="org-operator">=</span> <span class="org-builtin">max</span>(res, value)
+        <span class="org-keyword">return</span>
+    dfs(pos <span class="org-operator">+</span> 1, tleft, value)
+    dfs(pos <span class="org-operator">+</span> 1, tleft <span class="org-operator">-</span> cost[pos], value <span class="org-operator">+</span> get[pos])
 
 
-<span style="color: #FF8080;">def</span> <span style="color: #C991E1;">main</span>():
-    <span style="color: #FF8080;">global</span> res, T, M
-    <span style="color: #FFE9AA;">T</span>, <span style="color: #FFE9AA;">M</span> = <span style="color: #C991E1;">map</span>(<span style="color: #FF8080;">lambda</span> x:<span style="color: #C991E1;">int</span>(x), <span style="color: #C991E1;">input</span>().split())
+<span class="org-keyword">def</span> <span class="org-function-name">main</span>():
+    <span class="org-keyword">global</span> res, T, M
+    <span class="org-variable-name">T</span>, <span class="org-variable-name">M</span> <span class="org-operator">=</span> <span class="org-builtin">map</span>(<span class="org-keyword">lambda</span> x:<span class="org-builtin">int</span>(x), <span class="org-builtin">input</span>().split())
 
-    <span style="color: #FF8080;">for</span> i <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(M):
-        <span style="color: #FFE9AA;">cost</span>[<span style="color: #FFE9AA;">i</span>], <span style="color: #FFE9AA;">get</span>[<span style="color: #FFE9AA;">i</span>] = <span style="color: #C991E1;">map</span>(<span style="color: #FF8080;">lambda</span> x:<span style="color: #C991E1;">int</span>(x), <span style="color: #C991E1;">input</span>().split())
+    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(M):
+        <span class="org-variable-name">cost</span>[<span class="org-variable-name">i</span>], <span class="org-variable-name">get</span>[i] <span class="org-operator">=</span> <span class="org-builtin">map</span>(<span class="org-keyword">lambda</span> x:<span class="org-builtin">int</span>(x), <span class="org-builtin">input</span>().split())
 
     dfs(0, T, 0)
-    <span style="color: #C991E1;">print</span>(res)
+    <span class="org-builtin">print</span>(res)
 
 main()
 </pre>
@@ -115,7 +119,7 @@ main()
 </p>
 
 
-<div id="org48a740e" class="figure">
+<div id="org52cd98f" class="figure">
 <p><img src="images/231108-记忆化搜索.png" alt="231108-记忆化搜索.png" width="750px"><br>
 </p>
 </div></li>
@@ -129,48 +133,48 @@ main()
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span style="color: #FF8080;">import</span> sys
+<pre class="src src-python"><span class="org-keyword">import</span> sys
 
-<span style="color: #FFE9AA;">cost</span> = [0] * (100 + 5) <span style="color: #565575;"># </span><span style="color: #565575;">&#37319;&#25688;&#33609;&#33647;&#30340;&#26102;&#38388;</span>
-<span style="color: #FFE9AA;">get</span> = [0] * (100 + 5) <span style="color: #565575;"># </span><span style="color: #565575;">&#33609;&#33647;&#30340;&#20215;&#20540;</span>
-<span style="color: #FFE9AA;">mem</span> = [[-1 <span style="color: #FF8080;">for</span> i <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(1005)] <span style="color: #FF8080;">for</span> j <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(105)] <span style="color: #565575;"># </span><span style="color: #565575;">&#35760;&#24518;&#25968;&#32452;</span>
+<span class="org-variable-name">cost</span> <span class="org-operator">=</span> [0] <span class="org-operator">*</span> (100 <span class="org-operator">+</span> 5) <span class="org-comment-delimiter"># </span><span class="org-comment">&#37319;&#25688;&#33609;&#33647;&#30340;&#26102;&#38388;</span>
+<span class="org-variable-name">get</span> <span class="org-operator">=</span> [0] <span class="org-operator">*</span> (100 <span class="org-operator">+</span> 5) <span class="org-comment-delimiter"># </span><span class="org-comment">&#33609;&#33647;&#30340;&#20215;&#20540;</span>
+<span class="org-variable-name">mem</span> <span class="org-operator">=</span> [[<span class="org-operator">-</span>1 <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(1005)] <span class="org-keyword">for</span> j <span class="org-keyword">in</span> <span class="org-builtin">range</span>(105)] <span class="org-comment-delimiter"># </span><span class="org-comment">&#35760;&#24518;&#25968;&#32452;</span>
 
-<span style="color: #FFE9AA;">inf</span> = 0x3f3f3f3f
+<span class="org-variable-name">inf</span> <span class="org-operator">=</span> 0x3f3f3f3f
 
-<span style="color: #FFE9AA;">res</span>, <span style="color: #FFE9AA;">T</span>, <span style="color: #FFE9AA;">M</span> = 0, 0, 0
-<span style="color: #565575;"># </span><span style="color: #565575;">T &#24635;&#26102;&#38388;</span>
-<span style="color: #565575;"># </span><span style="color: #565575;">M &#33609;&#33647;&#24635;&#25968;</span>
+<span class="org-variable-name">res</span>, <span class="org-variable-name">T</span>, <span class="org-variable-name">M</span> <span class="org-operator">=</span> 0, 0, 0
+<span class="org-comment-delimiter"># </span><span class="org-comment">T &#24635;&#26102;&#38388;</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">M &#33609;&#33647;&#24635;&#25968;</span>
 
-<span style="color: #FF8080;">def</span> <span style="color: #C991E1;">dfs</span>(pos, tleft) -&gt; <span style="color: #C991E1;">int</span>:
-    <span style="color: #FF8080;">if</span> pos == M:
-        <span style="color: #FF8080;">return</span> 0
+<span class="org-keyword">def</span> <span class="org-function-name">dfs</span>(pos, tleft) <span class="org-operator">-&gt;</span> <span class="org-builtin">int</span>:
+    <span class="org-keyword">if</span> pos <span class="org-operator">==</span> M:
+        <span class="org-keyword">return</span> 0
 
-    <span style="color: #FF8080;">if</span> mem[pos][tleft] != -1:
-        <span style="color: #FF8080;">return</span> mem[pos][tleft]
+    <span class="org-keyword">if</span> mem[pos][tleft] <span class="org-operator">!=</span> <span class="org-operator">-</span>1:
+        <span class="org-keyword">return</span> mem[pos][tleft]
 
-    dfs1 = dfs2 = -inf
-    dfs1 = dfs(pos+1, tleft)
+    <span class="org-variable-name">dfs1</span> <span class="org-operator">=</span> <span class="org-variable-name">dfs2</span> <span class="org-operator">=</span> <span class="org-operator">-</span>inf
+    <span class="org-variable-name">dfs1</span> <span class="org-operator">=</span> dfs(pos<span class="org-operator">+</span>1, tleft)
 
-    <span style="color: #FF8080;">if</span> tleft &gt;= cost[pos]:
-        dfs2 = dfs(pos+1, tleft-cost[pos]) + get[pos]
+    <span class="org-keyword">if</span> tleft <span class="org-operator">&gt;=</span> cost[pos]:
+        <span class="org-variable-name">dfs2</span> <span class="org-operator">=</span> dfs(pos<span class="org-operator">+</span>1, tleft<span class="org-operator">-</span>cost[pos]) <span class="org-operator">+</span> get[pos]
 
-    mem[pos][<span style="color: #FFE9AA;">tleft</span>] = <span style="color: #C991E1;">max</span>(dfs1, dfs2)
+    mem[pos][tleft] <span class="org-operator">=</span> <span class="org-builtin">max</span>(dfs1, dfs2)
 
-    <span style="color: #FF8080;">return</span> mem[pos][tleft]
+    <span class="org-keyword">return</span> mem[pos][tleft]
 
 
-<span style="color: #FF8080;">def</span> <span style="color: #C991E1;">main</span>():
-    <span style="color: #565575;"># </span><span style="color: #565575;">sys.stdin = open('input.txt', 'r')</span>
-    <span style="color: #565575;"># </span><span style="color: #565575;">sys.stdout = open('output.txt', 'w')</span>
-    <span style="color: #FF8080;">global</span> res, T, M
+<span class="org-keyword">def</span> <span class="org-function-name">main</span>():
+    <span class="org-comment-delimiter"># </span><span class="org-comment">sys.stdin = open('input.txt', 'r')</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">sys.stdout = open('output.txt', 'w')</span>
+    <span class="org-keyword">global</span> res, T, M
 
-    <span style="color: #FFE9AA;">T</span>, <span style="color: #FFE9AA;">M</span> = <span style="color: #C991E1;">map</span>(<span style="color: #FF8080;">lambda</span> x:<span style="color: #C991E1;">int</span>(x), <span style="color: #C991E1;">input</span>().split())
+    <span class="org-variable-name">T</span>, <span class="org-variable-name">M</span> <span class="org-operator">=</span> <span class="org-builtin">map</span>(<span class="org-keyword">lambda</span> x:<span class="org-builtin">int</span>(x), <span class="org-builtin">input</span>().split())
 
-    <span style="color: #FF8080;">for</span> i <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(M):
-        <span style="color: #FFE9AA;">cost</span>[<span style="color: #FFE9AA;">i</span>], <span style="color: #FFE9AA;">get</span>[<span style="color: #FFE9AA;">i</span>] = <span style="color: #C991E1;">map</span>(<span style="color: #FF8080;">lambda</span> x:<span style="color: #C991E1;">int</span>(x), <span style="color: #C991E1;">input</span>().split())
+    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(M):
+        <span class="org-variable-name">cost</span>[<span class="org-variable-name">i</span>], <span class="org-variable-name">get</span>[i] <span class="org-operator">=</span> <span class="org-builtin">map</span>(<span class="org-keyword">lambda</span> x:<span class="org-builtin">int</span>(x), <span class="org-builtin">input</span>().split())
 
-    res = dfs(0, T)
-    <span style="color: #C991E1;">print</span>(res)
+    <span class="org-variable-name">res</span> <span class="org-operator">=</span> dfs(0, T)
+    <span class="org-builtin">print</span>(res)
 
 main()
 </pre>
@@ -185,49 +189,49 @@ main()
 </p>
 
 <div class="org-src-container">
-<pre class="src src-python"><span style="color: #FF8080;">import</span> sys
+<pre class="src src-python"><span class="org-keyword">import</span> sys
 
-<span style="color: #FFE9AA;">cost</span> = [0] * (100 + 5) <span style="color: #565575;"># </span><span style="color: #565575;">&#37319;&#25688;&#33609;&#33647;&#30340;&#26102;&#38388;</span>
-<span style="color: #FFE9AA;">get</span> = [0] * (100 + 5) <span style="color: #565575;"># </span><span style="color: #565575;">&#33609;&#33647;&#30340;&#20215;&#20540;</span>
+<span class="org-variable-name">cost</span> <span class="org-operator">=</span> [0] <span class="org-operator">*</span> (100 <span class="org-operator">+</span> 5) <span class="org-comment-delimiter"># </span><span class="org-comment">&#37319;&#25688;&#33609;&#33647;&#30340;&#26102;&#38388;</span>
+<span class="org-variable-name">get</span> <span class="org-operator">=</span> [0] <span class="org-operator">*</span> (100 <span class="org-operator">+</span> 5) <span class="org-comment-delimiter"># </span><span class="org-comment">&#33609;&#33647;&#30340;&#20215;&#20540;</span>
 
-<span style="color: #FFE9AA;">res</span>, <span style="color: #FFE9AA;">T</span>, <span style="color: #FFE9AA;">M</span> = 0, 0, 0
-<span style="color: #565575;"># </span><span style="color: #565575;">T &#24635;&#26102;&#38388;</span>
-<span style="color: #565575;"># </span><span style="color: #565575;">M &#33609;&#33647;&#24635;&#25968;</span>
-
-
-<span style="color: #FFE9AA;">f</span> = [[0 <span style="color: #FF8080;">for</span> i <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(1005)] <span style="color: #FF8080;">for</span> j <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(105)]
-<span style="color: #FF8080;">def</span> <span style="color: #C991E1;">iteration</span>() -&gt; <span style="color: #C991E1;">int</span>:
-    <span style="color: #565575;"># </span><span style="color: #565575;">t &#26102;&#38388;</span>
-    <span style="color: #565575;"># </span><span style="color: #565575;">m &#25968;&#37327;</span>
-    <span style="color: #565575;"># </span><span style="color: #565575;">-&gt; v &#20215;&#20540;</span>
-    <span style="color: #FF8080;">for</span> i <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(1, M+1): <span style="color: #565575;"># </span><span style="color: #565575;">&#31532;&#20960;&#20010;</span>
-        <span style="color: #FF8080;">for</span> j <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(0, T+1): <span style="color: #565575;"># </span><span style="color: #565575;">&#21097;&#20313;&#26102;&#38388;</span>
-            f[i][<span style="color: #FFE9AA;">j</span>] = f[i-1][j] <span style="color: #565575;"># </span><span style="color: #565575;">&#19981;&#36873;&#25321;&#24403;&#21069;&#33609;&#33647;</span>
-            <span style="color: #FF8080;">if</span> j &gt;= <span style="color: #FFE9AA;">cost</span>[i]:
-                f[i][<span style="color: #FFE9AA;">j</span>] = <span style="color: #C991E1;">max</span>(f[i][j], f[i-1][j-cost[i]] + get[i])
-
-    <span style="color: #FF8080;">return</span> f[M][T]
+<span class="org-variable-name">res</span>, <span class="org-variable-name">T</span>, <span class="org-variable-name">M</span> <span class="org-operator">=</span> 0, 0, 0
+<span class="org-comment-delimiter"># </span><span class="org-comment">T &#24635;&#26102;&#38388;</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">M &#33609;&#33647;&#24635;&#25968;</span>
 
 
-<span style="color: #FF8080;">def</span> <span style="color: #C991E1;">main</span>():
-    <span style="color: #565575;"># </span><span style="color: #565575;">sys.stdin = open('input.txt', 'r')</span>
-    <span style="color: #565575;"># </span><span style="color: #565575;">sys.stdout = open('output.txt', 'w')</span>
-    <span style="color: #FF8080;">global</span> res, T, M
+<span class="org-variable-name">f</span> <span class="org-operator">=</span> [[0 <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(1005)] <span class="org-keyword">for</span> j <span class="org-keyword">in</span> <span class="org-builtin">range</span>(105)]
+<span class="org-keyword">def</span> <span class="org-function-name">iteration</span>() <span class="org-operator">-&gt;</span> <span class="org-builtin">int</span>:
+    <span class="org-comment-delimiter"># </span><span class="org-comment">t &#26102;&#38388;</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">m &#25968;&#37327;</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">-&gt; v &#20215;&#20540;</span>
+    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(1, M<span class="org-operator">+</span>1): <span class="org-comment-delimiter"># </span><span class="org-comment">&#31532;&#20960;&#20010;</span>
+        <span class="org-keyword">for</span> j <span class="org-keyword">in</span> <span class="org-builtin">range</span>(0, T<span class="org-operator">+</span>1): <span class="org-comment-delimiter"># </span><span class="org-comment">&#21097;&#20313;&#26102;&#38388;</span>
+            f[i][j] <span class="org-operator">=</span> f[i<span class="org-operator">-</span>1][j] <span class="org-comment-delimiter"># </span><span class="org-comment">&#19981;&#36873;&#25321;&#24403;&#21069;&#33609;&#33647;</span>
+            <span class="org-keyword">if</span> j <span class="org-operator">&gt;=</span> cost[i]:
+                f[i][j] <span class="org-operator">=</span> <span class="org-builtin">max</span>(f[i][j], f[i<span class="org-operator">-</span>1][j<span class="org-operator">-</span>cost[i]] <span class="org-operator">+</span> get[i])
 
-    <span style="color: #FFE9AA;">T</span>, <span style="color: #FFE9AA;">M</span> = <span style="color: #C991E1;">map</span>(<span style="color: #FF8080;">lambda</span> x:<span style="color: #C991E1;">int</span>(x), <span style="color: #C991E1;">input</span>().split())
+    <span class="org-keyword">return</span> f[M][T]
 
-    <span style="color: #FF8080;">for</span> i <span style="color: #FF8080;">in</span> <span style="color: #C991E1;">range</span>(1, M+1):
-        <span style="color: #FFE9AA;">cost</span>[<span style="color: #FFE9AA;">i</span>], <span style="color: #FFE9AA;">get</span>[<span style="color: #FFE9AA;">i</span>] = <span style="color: #C991E1;">map</span>(<span style="color: #FF8080;">lambda</span> <span style="color: #FFE9AA;">x</span>:<span style="color: #C991E1;">int</span>(x), <span style="color: #C991E1;">input</span>().split())
 
-    res = iteration()
-    <span style="color: #C991E1;">print</span>(res)
+<span class="org-keyword">def</span> <span class="org-function-name">main</span>():
+    <span class="org-comment-delimiter"># </span><span class="org-comment">sys.stdin = open('input.txt', 'r')</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">sys.stdout = open('output.txt', 'w')</span>
+    <span class="org-keyword">global</span> res, T, M
+
+    <span class="org-variable-name">T</span>, <span class="org-variable-name">M</span> <span class="org-operator">=</span> <span class="org-builtin">map</span>(<span class="org-keyword">lambda</span> x:<span class="org-builtin">int</span>(x), <span class="org-builtin">input</span>().split())
+
+    <span class="org-keyword">for</span> i <span class="org-keyword">in</span> <span class="org-builtin">range</span>(1, M<span class="org-operator">+</span>1):
+        <span class="org-variable-name">cost</span>[<span class="org-variable-name">i</span>], <span class="org-variable-name">get</span>[i] <span class="org-operator">=</span> <span class="org-builtin">map</span>(<span class="org-keyword">lambda</span> x:<span class="org-builtin">int</span>(x), <span class="org-builtin">input</span>().split())
+
+    <span class="org-variable-name">res</span> <span class="org-operator">=</span> iteration()
+    <span class="org-builtin">print</span>(res)
 
 main()
 </pre>
 </div>
 
 
-<div id="org08a6dba" class="figure">
+<div id="orgae0aa61" class="figure">
 <p><img src="images/231109-动态规划递推.png" alt="231109-动态规划递推.png" width="750px"><br>
 </p>
 </div></li>
@@ -243,48 +247,48 @@ main()
 </div>
 </div>
 
-<div id="outline-container-orgbfb8a22" class="outline-2">
-<h2 id="orgbfb8a22">背包 DP</h2>
+<div id="outline-container-org6c27c1b" class="outline-2">
+<h2 id="org6c27c1b">背包 DP</h2>
 </div>
 
-<div id="outline-container-org6733870" class="outline-2">
-<h2 id="org6733870">区间 DP</h2>
+<div id="outline-container-org233233d" class="outline-2">
+<h2 id="org233233d">区间 DP</h2>
 </div>
 
-<div id="outline-container-org93b66a9" class="outline-2">
-<h2 id="org93b66a9">DAG 上的 DP</h2>
+<div id="outline-container-orgf8a9660" class="outline-2">
+<h2 id="orgf8a9660">DAG 上的 DP</h2>
 </div>
 
-<div id="outline-container-org8cc07bb" class="outline-2">
-<h2 id="org8cc07bb">树形 DP</h2>
+<div id="outline-container-org5d973ea" class="outline-2">
+<h2 id="org5d973ea">树形 DP</h2>
 </div>
 
-<div id="outline-container-org24ad377" class="outline-2">
-<h2 id="org24ad377">状压 DP</h2>
+<div id="outline-container-orgb50c9cd" class="outline-2">
+<h2 id="orgb50c9cd">状压 DP</h2>
 </div>
 
-<div id="outline-container-org1c1dcf3" class="outline-2">
-<h2 id="org1c1dcf3">数位 DP</h2>
+<div id="outline-container-org5f99eb4" class="outline-2">
+<h2 id="org5f99eb4">数位 DP</h2>
 </div>
 
-<div id="outline-container-org10f9fba" class="outline-2">
-<h2 id="org10f9fba">插头 DP</h2>
+<div id="outline-container-org742f009" class="outline-2">
+<h2 id="org742f009">插头 DP</h2>
 </div>
 
-<div id="outline-container-org22eb480" class="outline-2">
-<h2 id="org22eb480">计数 DP</h2>
+<div id="outline-container-org1561fb7" class="outline-2">
+<h2 id="org1561fb7">计数 DP</h2>
 </div>
 
-<div id="outline-container-org2198a8c" class="outline-2">
-<h2 id="org2198a8c">动态 DP</h2>
+<div id="outline-container-org7ab5d5f" class="outline-2">
+<h2 id="org7ab5d5f">动态 DP</h2>
 </div>
 
-<div id="outline-container-orgcddad54" class="outline-2">
-<h2 id="orgcddad54">概率 DP</h2>
+<div id="outline-container-orgf7ff158" class="outline-2">
+<h2 id="orgf7ff158">概率 DP</h2>
 </div>
 
-<div id="outline-container-org55d2677" class="outline-2">
-<h2 id="org55d2677">DP 优化</h2>
+<div id="outline-container-orgeb3fd68" class="outline-2">
+<h2 id="orgeb3fd68">DP 优化</h2>
 </div>
 </div>
 </body>
