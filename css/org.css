@@ -7,6 +7,14 @@
 @import "./timeline.css";
 @import "./print.css" print;
 
+:root {
+  --font-mono: SFMono, Jinkai, monospace; /* 代码、时间戳和原样文本 */
+  --color-text: #24292f;                  /* 正文和代码块文字 */
+  --color-link: #0000cc;                  /* 正文链接和目录悬停链接 */
+  --color-border: #b9b9b9;                /* 页眉、页脚、表格和引用边框 */
+  --color-bg-muted: #f5f5f5;              /* 代码块、示例、引用和表格斑马纹 */
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -27,7 +35,7 @@ body {
     "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
   font-size: 15px;
   line-height: 1.7;
-  color: #24292f;
+  color: var(--color-text);
   background-color: #ffffff;
   width: 60%;
   min-width: 885px;
@@ -40,7 +48,7 @@ body {
   font-size: 24px;
   margin-bottom: 32px;
   padding: 30px 0 8px 0;
-  border-bottom: 1px solid #b9b9b9;
+  border-bottom: 1px solid var(--color-border);
 }
 
 /* custom footer */
@@ -54,7 +62,7 @@ body {
   content: "";
   display: block;
   padding-bottom: 32px;
-  border-bottom: 1px solid #b9b9b9;
+  border-bottom: 1px solid var(--color-border);
 }
 
 div.footpara,
@@ -120,7 +128,7 @@ table a {
 th,
 td {
   min-width: 24px;
-  border: 1px solid #b9b9b9;
+  border: 1px solid var(--color-border);
   padding: 3px 7px;
   text-align: left;
   font-size: 0.9em;
@@ -132,7 +140,7 @@ td.org-right {
 }
 
 tbody tr:nth-child(odd) td {
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-muted);
 }
 
 /* custom list */
@@ -162,7 +170,6 @@ dd {
 /* custom image */
 img {
   max-width: 100%;
-  cursor: zoom-in;
   box-shadow: 0 0 3px 1px rgba(51, 51, 51, 0.5);
   transition: 0.3s;
   display: block;
@@ -173,13 +180,40 @@ img:hover {
   box-shadow: 0 3px 15px 3px rgba(51, 51, 51, 0.5);
 }
 
+#content img[role="button"] {
+  cursor: zoom-in;
+}
+
+/* 放大后限制在窗口内，长图独立滚动 */
+#image-preview {
+  margin: auto;
+  max-width: 94vw;
+  max-height: 92dvh;
+  border: 0;
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+}
+
+#image-preview::backdrop {
+  background: #000a;
+}
+
+#image-preview img {
+  margin: 0;
+  box-shadow: none;
+}
+
+html:has(#image-preview[open]) {
+  overflow: hidden;
+}
+
 /* blockquote */
 blockquote {
   margin-bottom: 10px;
   padding: 0.95em 0 0.95em 0.95em;
   color: #336699;
-  background-color: #f5f5f5;
-  border-left: 4px solid #b9b9b9;
+  background-color: var(--color-bg-muted);
+  border-left: 4px solid var(--color-border);
 }
 
 blockquote p {
@@ -215,7 +249,7 @@ hr::before {
 
 /* custom a */
 a {
-  color: #0000cc;
+  color: var(--color-link);
 }
 
 /* underline */
@@ -229,7 +263,7 @@ a {
   padding: 3px 6px;
   background-color: #b9b9b9;
   border-radius: 3px;
-  font-family: SFMono, Jinkai, monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   color: #000000;
 }
@@ -239,7 +273,7 @@ verbatim {
   padding: 1px 4px;
   background-color: #fef7ca;
   border-radius: 1px;
-  font-family: SFMono, Jinkai, monospace;
+  font-family: var(--font-mono);
   font-size: 14px;
   color: #000000;
 }

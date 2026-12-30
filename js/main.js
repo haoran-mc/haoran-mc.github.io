@@ -40,6 +40,34 @@ if (tocTitle) {
 	});
 }
 
+// 正文图片放大，保留链接图片原有的跳转行为
+for (const img of document.querySelectorAll('#content img:not(a img, button img)')) {
+	img.tabIndex = 0;
+	img.setAttribute('role', 'button');
+	img.setAttribute('aria-label', '放大图片 ' + img.alt);
+	img.addEventListener('keydown', (event) => {
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			img.click();
+		}
+	});
+	img.addEventListener('click', () => {
+		if (!img.naturalWidth) return;
+		const dialog = document.createElement('dialog');
+		dialog.id = 'image-preview';
+		dialog.setAttribute('aria-label', img.alt || '图片预览');
+		const preview = new Image();
+		preview.src = img.currentSrc;
+		preview.alt = img.alt;
+		preview.width = img.clientWidth * 2;
+		dialog.append(preview);
+		document.body.append(dialog);
+		dialog.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('close', () => dialog.remove());
+		dialog.showModal();
+	});
+}
+
 // Calculate the scroll top distance.
 $(window).scroll(() => scrollToTop($('#top-btn')[0]));
 

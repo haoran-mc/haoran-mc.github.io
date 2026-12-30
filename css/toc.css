@@ -30,7 +30,10 @@
   #table-of-contents { transition: transform 220ms ease-out; }
 }
 
-#toc-preview:not(:hover) + #table-of-contents:not(:hover, :has(#pin-table-of-contents[aria-pressed="true"])) {
+/* 仅键盘聚焦时保持展开，鼠标取消固定后仍可移开收起 */
+#toc-preview:not(:hover) + #table-of-contents:not(
+  :hover, :has(:focus-visible), :has(#pin-table-of-contents[aria-pressed="true"])
+) {
   transform: translateX(calc(100% + 12px));
 }
 
@@ -96,6 +99,6 @@
 }
 
 #text-table-of-contents a:hover {
-  color: #0000cc;
+  color: var(--color-link);
   text-decoration: underline;
 }
