@@ -1,30 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2025-01-29 Wed 16:29 -->
+<!-- 2026-12-30 Wed 16:04 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>字符串</title>
 <meta name="generator" content="Org Mode" />
 <link rel='shortcut icon' href='assets/favicon.ico' type='image/x-icon' />
-          <link rel='stylesheet' href='css/org.css' type='text/css' />
-          <script type='module' src='js/main.js' defer></script>
+   <link rel='stylesheet' href='css/org.css' type='text/css' />
+   <script type='module' src='js/main.js' defer></script>
 <script type='text/x-mathjax-config'>
                                    MathJax.Hub.Config({
                                      displayAlign: 'center',
                                      displayIndent: '0em',
                                      'HTML-CSS': {
                                        scale: 1.0,
-                                       linebreaks: {
-                                         automatic: %LINEBREAKS
-                                       },
                                        webFont: 'mathjax-modern'
                                      },
                                      SVG: {
                                        scale: 1.0,
-                                       linebreaks: {
-                                         automatic: %LINEBREAKS
-                                       },
                                        font: 'mathjax-modern'
                                      },
                                      NativeMML: {
@@ -49,10 +43,10 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3039a3c">字符串哈希</a></li>
-<li><a href="#org551386b">字典树（Trie）</a></li>
-<li><a href="#org869d369">前缀函数与 KMP 算法</a></li>
-<li><a href="#org7984f78">manacher</a></li>
+<li><a href="#org4e68795">字符串哈希</a></li>
+<li><a href="#orgee07ae2">字典树（Trie）</a></li>
+<li><a href="#orgcb5a6c4">前缀函数与 KMP 算法</a></li>
+<li><a href="#orge9e1367">manacher</a></li>
 </ul>
 </div>
 </div>
@@ -60,14 +54,14 @@
 <li><verbatim>字符串算法一般对输入输出的时间要求很高，所以使用 c++；</verbatim><br></li>
 </ul>
 
-<div id="outline-container-org3039a3c" class="outline-2">
-<h2 id="org3039a3c">字符串哈希</h2>
-<div class="outline-text-2" id="text-org3039a3c">
+<div id="outline-container-org4e68795" class="outline-2">
+<h2 id="org4e68795">字符串哈希</h2>
+<div class="outline-text-2" id="text-org4e68795">
 <p>
 <b>拉链法：</b><br>
 </p>
 
-<pre class="example" id="org7d94826">
+<pre class="example" id="orgb09bad2">
 +-----------------------------------------------------------+
 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 +-----------------------------------------------------------+
@@ -116,7 +110,7 @@ A B C D  -&gt;  \((1 2 3 4)_p\)<br>
 先得到每个前缀子串的哈希：<br>
 </p>
 
-<pre class="example" id="org2455488">
+<pre class="example" id="org524ed59">
 ha[0] = 0;
 ha[1] = "A" 的哈希值
 ha[2] = "AB" 的哈希值
@@ -130,7 +124,7 @@ ha[5] = "ABCDE" 的哈希值
 通过前缀子串得到所有子串的哈希<br>
 </p>
 
-<pre class="example" id="org25f4eb5">
+<pre class="example" id="org99ea807">
                               hash?
 [高位]                     &lt;---------&gt;          [低位]
 |-------------------------|-----------|--------------|
@@ -171,36 +165,36 @@ hash = ha[R] - ha[L] * p^{R - L + 1}
 </blockquote>
 
 <div class="org-src-container">
-<pre class="src src-cpp"><span style="color: #a0132f;">#include</span> <span style="color: #2544bb;">&lt;cstdio&gt;</span>
-<span style="color: #5317ac;">typedef</span> <span style="color: #005a5f;">unsigned</span> <span style="color: #005a5f;">long</span> <span style="color: #005a5f;">long</span> <span style="color: #005a5f;">ull</span>;
-<span style="color: #5317ac;">const</span> <span style="color: #005a5f;">int</span> <span style="color: #00538b;">maxn</span> = 1e5 + 5;
-<span style="color: #005a5f;">int</span> <span style="color: #00538b;">P</span> = 131;
-<span style="color: #005a5f;">int</span> <span style="color: #00538b;">n</span>, <span style="color: #00538b;">m</span>;
-<span style="color: #005a5f;">char</span> <span style="color: #00538b;">str</span>[maxn];
-<span style="color: #005a5f;">ull</span> <span style="color: #00538b;">ha</span>[maxn], <span style="color: #00538b;">p</span>[maxn];
+<pre class="src src-cpp"><span class="org-preprocessor">#include</span> <span class="org-string">&lt;cstdio&gt;</span>
+<span class="org-keyword">typedef</span> <span class="org-type">unsigned</span> <span class="org-type">long</span> <span class="org-type">long</span> <span class="org-type">ull</span>;
+<span class="org-keyword">const</span> <span class="org-type">int</span> <span class="org-variable-name">maxn</span> = 1e5 + 5;
+<span class="org-type">int</span> <span class="org-variable-name">P</span> = 131;
+<span class="org-type">int</span> <span class="org-variable-name">n</span>, <span class="org-variable-name">m</span>;
+<span class="org-type">char</span> <span class="org-variable-name">str</span>[maxn];
+<span class="org-type">ull</span> <span class="org-variable-name">ha</span>[maxn], <span class="org-variable-name">p</span>[maxn];
 
-<span style="color: #505050;">// </span><span style="color: #505050;">unsigned long long &#33258;&#21160;&#28322;&#20986;&#65292;&#30456;&#24403;&#20110; MOD 2^64</span>
-<span style="color: #005a5f;">ull</span> <span style="color: #721045;">get</span>(<span style="color: #005a5f;">int</span> <span style="color: #00538b;">l</span>, <span style="color: #005a5f;">int</span> <span style="color: #00538b;">r</span>) {
-    <span style="color: #5317ac;">return</span> ha[r] - ha[l - 1] * p[r - l + 1];
+<span class="org-comment-delimiter">// </span><span class="org-comment">unsigned long long &#33258;&#21160;&#28322;&#20986;&#65292;&#30456;&#24403;&#20110; MOD 2^64</span>
+<span class="org-type">ull</span> <span class="org-function-name">get</span>(<span class="org-type">int</span> <span class="org-variable-name">l</span>, <span class="org-type">int</span> <span class="org-variable-name">r</span>) {
+    <span class="org-keyword">return</span> ha[r] - ha[l - 1] * p[r - l + 1];
 }
 
-<span style="color: #005a5f;">int</span> <span style="color: #721045;">main</span>() {
-    scanf(<span style="color: #2544bb;">"%d %d"</span>, &amp;n, &amp;m);
-    scanf(<span style="color: #2544bb;">"%s"</span>, str + 1);
-    p[0] = 1;   <span style="color: #505050;">// </span><span style="color: #505050;">p^0 = 1;</span>
-    <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 1; i &lt;= n; ++i) {   <span style="color: #505050;">// </span><span style="color: #505050;">&#39044;&#22788;&#29702; p &#25968;&#32452;&#12289;&#21069;&#32512;&#23376;&#20018;&#21704;&#24076;</span>
+<span class="org-type">int</span> <span class="org-function-name">main</span>() {
+    scanf(<span class="org-string">"%d %d"</span>, &amp;n, &amp;m);
+    scanf(<span class="org-string">"%s"</span>, str + 1);
+    p[0] = 1;   <span class="org-comment-delimiter">// </span><span class="org-comment">p^0 = 1;</span>
+    <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 1; i &lt;= n; ++i) {   <span class="org-comment-delimiter">// </span><span class="org-comment">&#39044;&#22788;&#29702; p &#25968;&#32452;&#12289;&#21069;&#32512;&#23376;&#20018;&#21704;&#24076;</span>
         p[i] = p[i-1] * P;
         ha[i] = ha[i-1] * P + str[i];
     }
-    <span style="color: #5317ac;">while</span> (m --) {
-        <span style="color: #005a5f;">int</span> <span style="color: #00538b;">l1</span>, <span style="color: #00538b;">r1</span>, <span style="color: #00538b;">l2</span>, <span style="color: #00538b;">r2</span>;
-        scanf(<span style="color: #2544bb;">"%d %d %d %d"</span>, &amp;l1, &amp;r1, &amp;l2, &amp;r2);
-        <span style="color: #5317ac;">if</span> (get(l1, r1) == get(l2, r2))
-            printf(<span style="color: #2544bb;">"Yes\n"</span>);
-        <span style="color: #5317ac;">else</span>
-            printf(<span style="color: #2544bb;">"No\n"</span>);
+    <span class="org-keyword">while</span> (m --) {
+        <span class="org-type">int</span> <span class="org-variable-name">l1</span>, <span class="org-variable-name">r1</span>, <span class="org-variable-name">l2</span>, <span class="org-variable-name">r2</span>;
+        scanf(<span class="org-string">"%d %d %d %d"</span>, &amp;l1, &amp;r1, &amp;l2, &amp;r2);
+        <span class="org-keyword">if</span> (get(l1, r1) == get(l2, r2))
+            printf(<span class="org-string">"Yes\n"</span>);
+        <span class="org-keyword">else</span>
+            printf(<span class="org-string">"No\n"</span>);
     }
-    <span style="color: #5317ac;">return</span> 0;
+    <span class="org-keyword">return</span> 0;
 }
 </pre>
 </div>
@@ -232,16 +226,19 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </div>
 </div>
 
-<div id="outline-container-org551386b" class="outline-2">
-<h2 id="org551386b">字典树（Trie）</h2>
-<div class="outline-text-2" id="text-org551386b">
+<div id="outline-container-orgee07ae2" class="outline-2">
+<h2 id="orgee07ae2">字典树（Trie）</h2>
+<div class="outline-text-2" id="text-orgee07ae2">
 <p>
 顾名思义，就是一个像字典一样的树。<br>
 </p>
 
-<div class="div-center">
-  <img src="./images/字典树01.png" width="410px" />
+
+<div id="orgf985feb" class="figure">
+<p><img src="images/字典树01.png" alt="字典树01.png" width="410px"><br>
+</p>
 </div>
+
 
 <p>
 字典树用结点表示字母，从根结点到树上的某一结点的路径代表一个字符串。<br>
@@ -264,30 +261,30 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </p>
 
 <div class="org-src-container">
-<pre class="src src-cpp"><span style="color: #5317ac;">struct</span> <span style="color: #005a5f;">Trie</span> {
-    <span style="color: #005a5f;">int</span> <span style="color: #00538b;">trie</span>[100000 + 5][26], <span style="color: #00538b;">cnt</span>[100000 + 5], <span style="color: #00538b;">idx</span>;
+<pre class="src src-cpp"><span class="org-keyword">struct</span> <span class="org-type">Trie</span> {
+    <span class="org-type">int</span> <span class="org-variable-name">trie</span>[100000 + 5][26], <span class="org-variable-name">cnt</span>[100000 + 5], <span class="org-variable-name">idx</span>;
 
-    <span style="color: #005a5f;">void</span> <span style="color: #721045;">insert</span>(<span style="color: #005a5f;">char</span> <span style="color: #00538b;">str</span>[]) {
-        <span style="color: #005a5f;">int</span> <span style="color: #00538b;">p</span> = 0;
-        <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 0; str[i]; ++ i) {
-            <span style="color: #005a5f;">int</span> <span style="color: #00538b;">u</span> = str[i] - <span style="color: #2544bb;">'a'</span>;
-            <span style="color: #5317ac;">if</span> (<span style="color: #813e00;">!</span>trie[p][u])
+    <span class="org-type">void</span> <span class="org-function-name">insert</span>(<span class="org-type">char</span> <span class="org-variable-name">str</span>[]) {
+        <span class="org-type">int</span> <span class="org-variable-name">p</span> = 0;
+        <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 0; str[i]; ++ i) {
+            <span class="org-type">int</span> <span class="org-variable-name">u</span> = str[i] - <span class="org-string">'a'</span>;
+            <span class="org-keyword">if</span> (<span class="org-negation-char">!</span>trie[p][u])
                 trie[p][u] = ++ idx;
             p = trie[p][u];
         }
         cnt[p] ++ ;
     }
 
-    <span style="color: #505050;">// </span><span style="color: #505050;">&#26597;&#35810;&#36825;&#20010;&#23383;&#31526;&#20018;&#20986;&#29616;&#27425;&#25968;</span>
-    <span style="color: #005a5f;">int</span> <span style="color: #721045;">query</span>(<span style="color: #005a5f;">char</span> <span style="color: #00538b;">str</span>[]) {
-        <span style="color: #005a5f;">int</span> <span style="color: #00538b;">p</span> = 0;
-        <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 0; str[i]; ++i) {
-            <span style="color: #005a5f;">int</span> <span style="color: #00538b;">u</span> = str[i] - <span style="color: #2544bb;">'a'</span>;
-            <span style="color: #5317ac;">if</span> (<span style="color: #813e00;">!</span>trie[p][u])
-                <span style="color: #5317ac;">return</span> 0;
+    <span class="org-comment-delimiter">// </span><span class="org-comment">&#26597;&#35810;&#36825;&#20010;&#23383;&#31526;&#20018;&#20986;&#29616;&#27425;&#25968;</span>
+    <span class="org-type">int</span> <span class="org-function-name">query</span>(<span class="org-type">char</span> <span class="org-variable-name">str</span>[]) {
+        <span class="org-type">int</span> <span class="org-variable-name">p</span> = 0;
+        <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 0; str[i]; ++i) {
+            <span class="org-type">int</span> <span class="org-variable-name">u</span> = str[i] - <span class="org-string">'a'</span>;
+            <span class="org-keyword">if</span> (<span class="org-negation-char">!</span>trie[p][u])
+                <span class="org-keyword">return</span> 0;
             p = trie[p][u];
         }
-        <span style="color: #5317ac;">return</span> cnt[p];
+        <span class="org-keyword">return</span> cnt[p];
     }
 }
 </pre>
@@ -305,9 +302,9 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </div>
 </div>
 
-<div id="outline-container-org869d369" class="outline-2">
-<h2 id="org869d369">前缀函数与 KMP 算法</h2>
-<div class="outline-text-2" id="text-org869d369">
+<div id="outline-container-orgcb5a6c4" class="outline-2">
+<h2 id="orgcb5a6c4">前缀函数与 KMP 算法</h2>
+<div class="outline-text-2" id="text-orgcb5a6c4">
 <p>
 <b>前缀函数定义：</b><br>
 给定一个长度为 \(n\) 的字符串 \(s\)，其前缀函数被定义为一个长度为 \(n\) 的数组 \(next\)，其中 \(next[i]\) 的定义是：<br>
@@ -363,7 +360,7 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </p>
 
 
-<div id="org3efe3c1" class="figure">
+<div id="orge09fa6c" class="figure">
 <p><img src="images/KMP01.png" alt="KMP01.png"><br>
 </p>
 </div>
@@ -373,7 +370,7 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </p>
 
 
-<div id="org504b10f" class="figure">
+<div id="orgfd25c6f" class="figure">
 <p><img src="images/KMP02.png" alt="KMP02.png"><br>
 </p>
 </div>
@@ -383,7 +380,7 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </p>
 
 
-<div id="org80d1895" class="figure">
+<div id="org3748389" class="figure">
 <p><img src="images/KMP03.png" alt="KMP03.png"><br>
 </p>
 </div>
@@ -423,13 +420,13 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </p>
 
 <div class="org-src-container">
-<pre class="src src-cpp"><span style="color: #005a5f;">void</span> <span style="color: #721045;">prefix_table</span>(<span style="color: #005a5f;">char</span> <span style="color: #00538b;">pattern</span>[]) {
-    <span style="color: #005a5f;">int</span> <span style="color: #00538b;">n</span> = strlen(pattern);
-    <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 1; i &lt; n; ++ i) {
-        <span style="color: #005a5f;">int</span> <span style="color: #00538b;">j</span> = ne[i - 1];
-        <span style="color: #5317ac;">while</span> (j &gt; 0 &amp;&amp; pattern[i] != pattern[j])
+<pre class="src src-cpp"><span class="org-type">void</span> <span class="org-function-name">prefix_table</span>(<span class="org-type">char</span> <span class="org-variable-name">pattern</span>[]) {
+    <span class="org-type">int</span> <span class="org-variable-name">n</span> = strlen(pattern);
+    <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 1; i &lt; n; ++ i) {
+        <span class="org-type">int</span> <span class="org-variable-name">j</span> = ne[i - 1];
+        <span class="org-keyword">while</span> (j &gt; 0 &amp;&amp; pattern[i] != pattern[j])
             j = ne[j - 1];
-        <span style="color: #5317ac;">if</span> (pattern[i] == pattern[j])
+        <span class="org-keyword">if</span> (pattern[i] == pattern[j])
             j ++ ;
         ne[i] = j;
     }
@@ -452,9 +449,9 @@ manacher 和「哈希+二分」都可以在 \(O_n\) 的时间内解决。<br>
 </div>
 </div>
 
-<div id="outline-container-org7984f78" class="outline-2">
-<h2 id="org7984f78">manacher</h2>
-<div class="outline-text-2" id="text-org7984f78">
+<div id="outline-container-orge9e1367" class="outline-2">
+<h2 id="orge9e1367">manacher</h2>
+<div class="outline-text-2" id="text-orge9e1367">
 <p>
 Manacher 算法可以线性的计算出一个字符串的最长回文串的长度。<br>
 </p>
@@ -464,7 +461,7 @@ Manacher 要求字符串的长度是奇数。所以我们在得到一个字符�
 </p>
 
 
-<div id="org33816f5" class="figure">
+<div id="orgee714de" class="figure">
 <p><img src="images/Manacher01.png" alt="Manacher01.png" width="320px"><br>
 </p>
 </div>
@@ -478,7 +475,7 @@ Manacher 要求维护一个最右回文子串（并非最长回文子串）的�
 </p>
 
 
-<div id="orgd40538c" class="figure">
+<div id="orgd22c01f" class="figure">
 <p><img src="images/Manacher02.png" alt="Manacher02.png" width="320px"><br>
 </p>
 </div>
@@ -497,7 +494,7 @@ Manacher 要求维护一个最右回文子串（并非最长回文子串）的�
 </p>
 
 
-<div id="orgaa98786" class="figure">
+<div id="org4dd141e" class="figure">
 <p><img src="images/Manacher03.png" alt="Manacher03.png" width="350px"><br>
 </p>
 </div></li>
@@ -507,7 +504,7 @@ Manacher 要求维护一个最右回文子串（并非最长回文子串）的�
 </p>
 
 
-<div id="org68beac7" class="figure">
+<div id="org27be08a" class="figure">
 <p><img src="images/Manacher04.png" alt="Manacher04.png" width="350px"><br>
 </p>
 </div></li>
@@ -517,67 +514,67 @@ Manacher 要求维护一个最右回文子串（并非最长回文子串）的�
 </p>
 
 
-<div id="orgea0d1c7" class="figure">
+<div id="orgba777fe" class="figure">
 <p><img src="images/Manacher05.png" alt="Manacher05.png" width="350px"><br>
 </p>
 </div></li>
 </ol>
 
 <div class="org-src-container">
-<pre class="src src-cpp"><span style="color: #a0132f;">#include</span> <span style="color: #2544bb;">&lt;cstdio&gt;</span>
-<span style="color: #a0132f;">#include</span> <span style="color: #2544bb;">&lt;cstring&gt;</span>
-<span style="color: #a0132f;">#include</span> <span style="color: #2544bb;">&lt;algorithm&gt;</span>
-<span style="color: #5317ac;">using</span> <span style="color: #5317ac;">namespace</span> <span style="color: #0000c0;">std</span>;
-<span style="color: #5317ac;">const</span> <span style="color: #005a5f;">int</span> <span style="color: #00538b;">maxn</span> = 2e5 + 5;
-<span style="color: #005a5f;">int</span> <span style="color: #00538b;">n</span>;
-<span style="color: #005a5f;">char</span> <span style="color: #00538b;">a</span>[maxn], <span style="color: #00538b;">b</span>[maxn];   <span style="color: #505050;">// </span><span style="color: #505050;">a &#34920;&#31034;&#21407;&#20018;&#65292;b &#34920;&#31034;&#26032;&#20018;</span>
-<span style="color: #005a5f;">int</span> <span style="color: #00538b;">p</span>[maxn];
+<pre class="src src-cpp"><span class="org-preprocessor">#include</span> <span class="org-string">&lt;cstdio&gt;</span>
+<span class="org-preprocessor">#include</span> <span class="org-string">&lt;cstring&gt;</span>
+<span class="org-preprocessor">#include</span> <span class="org-string">&lt;algorithm&gt;</span>
+<span class="org-keyword">using</span> <span class="org-keyword">namespace</span> <span class="org-constant">std</span>;
+<span class="org-keyword">const</span> <span class="org-type">int</span> <span class="org-variable-name">maxn</span> = 2e5 + 5;
+<span class="org-type">int</span> <span class="org-variable-name">n</span>;
+<span class="org-type">char</span> <span class="org-variable-name">a</span>[maxn], <span class="org-variable-name">b</span>[maxn];   <span class="org-comment-delimiter">// </span><span class="org-comment">a &#34920;&#31034;&#21407;&#20018;&#65292;b &#34920;&#31034;&#26032;&#20018;</span>
+<span class="org-type">int</span> <span class="org-variable-name">p</span>[maxn];
 
-<span style="color: #505050;">// </span><span style="color: #505050;">a = "abababc", b = "$#a#b#a#b#a#b#c#^";</span>
-<span style="color: #005a5f;">void</span> <span style="color: #721045;">init</span>() {
-    <span style="color: #005a5f;">int</span> <span style="color: #00538b;">k</span> = 0;
-    b[k ++ ] = <span style="color: #2544bb;">'$'</span>; b[k ++ ] = <span style="color: #2544bb;">'#'</span>;
-    <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 0; i &lt; n; ++ i)
-        b[k ++ ] = a[i], b[k ++ ] = <span style="color: #2544bb;">'#'</span>;
-    b[k ++ ] = <span style="color: #2544bb;">'^'</span>;
+<span class="org-comment-delimiter">// </span><span class="org-comment">a = "abababc", b = "$#a#b#a#b#a#b#c#^";</span>
+<span class="org-type">void</span> <span class="org-function-name">init</span>() {
+    <span class="org-type">int</span> <span class="org-variable-name">k</span> = 0;
+    b[k ++ ] = <span class="org-string">'$'</span>; b[k ++ ] = <span class="org-string">'#'</span>;
+    <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 0; i &lt; n; ++ i)
+        b[k ++ ] = a[i], b[k ++ ] = <span class="org-string">'#'</span>;
+    b[k ++ ] = <span class="org-string">'^'</span>;
     n = k;
 }
 
-<span style="color: #005a5f;">void</span> <span style="color: #721045;">manacher</span>() {
-    <span style="color: #005a5f;">int</span> <span style="color: #00538b;">max_right</span> = 0, <span style="color: #00538b;">mid</span>;   <span style="color: #505050;">// </span><span style="color: #505050;">&#32500;&#25252;&#19968;&#20010;&#26368;&#21491;&#22238;&#25991;&#23376;&#20018;&#65288;&#24182;&#38750;&#26368;&#38271;&#22238;&#25991;&#23376;&#20018;&#65289;</span>
-    <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 1; i &lt; n; ++ i) {
-        <span style="color: #5317ac;">if</span> (i &lt; max_right)    <span style="color: #505050;">// </span><span style="color: #505050;">1. &#22914;&#26524; i &lt; max_right&#65292;&#30452;&#25509;&#23545;&#31216;&#30475; j = mid * 2 - i &#30340;&#20301;&#32622;&#26368;&#38271;&#22238;&#25991;&#20018;&#21322;&#24452;</span>
+<span class="org-type">void</span> <span class="org-function-name">manacher</span>() {
+    <span class="org-type">int</span> <span class="org-variable-name">max_right</span> = 0, <span class="org-variable-name">mid</span>;   <span class="org-comment-delimiter">// </span><span class="org-comment">&#32500;&#25252;&#19968;&#20010;&#26368;&#21491;&#22238;&#25991;&#23376;&#20018;&#65288;&#24182;&#38750;&#26368;&#38271;&#22238;&#25991;&#23376;&#20018;&#65289;</span>
+    <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 1; i &lt; n; ++ i) {
+        <span class="org-keyword">if</span> (i &lt; max_right)    <span class="org-comment-delimiter">// </span><span class="org-comment">1. &#22914;&#26524; i &lt; max_right&#65292;&#30452;&#25509;&#23545;&#31216;&#30475; j = mid * 2 - i &#30340;&#20301;&#32622;&#26368;&#38271;&#22238;&#25991;&#20018;&#21322;&#24452;</span>
             p[i] = min(p[mid * 2 - i], max_right - i);
-        <span style="color: #5317ac;">else</span>           <span style="color: #505050;">// </span><span style="color: #505050;">2. &#21542;&#21017;&#20250;&#26420;&#32032;&#25299;&#23485;</span>
+        <span class="org-keyword">else</span>           <span class="org-comment-delimiter">// </span><span class="org-comment">2. &#21542;&#21017;&#20250;&#26420;&#32032;&#25299;&#23485;</span>
             p[i] = 1;
-        <span style="color: #505050;">/*</span>
-<span style="color: #505050;">         * &#26420;&#32032;&#25299;&#23485;&#65292;&#20294;&#26159;&#21482;&#26377; i &lt; max_right&#65292;&#19988; j = mid * 2 - i &#20301;&#32622;&#30340;&#22238;&#25991;&#20018;&#30340;&#24038;&#36793;&#30028;&#24688;&#22909;&#22312;&#32500;&#25252;&#30340;&#26368;&#21491;&#22238;&#25991;&#23376;&#20018;&#24038;&#36793;&#30028;&#22788;&#26102;</span>
-<span style="color: #505050;">         * &#25165;&#20250;&#30495;&#27491;&#30340;&#24320;&#22987;&#25299;&#23485;&#65292;&#21542;&#21017;&#36825;&#37324;&#21482;&#20250;&#36816;&#34892;&#19968;&#27425;</span>
-<span style="color: #505050;">         *            ml            mid             max_right</span>
-<span style="color: #505050;">         *            |              |              |</span>
-<span style="color: #505050;">         *            V              V              V</span>
-<span style="color: #505050;">         * |-----------------------------------------------|</span>
-<span style="color: #505050;">         *            +----j----+    |    +----i----+</span>
-<span style="color: #505050;">         */</span>
-        <span style="color: #5317ac;">while</span> (b[i - p[i]] == b[i + p[i]])
+        <span class="org-comment-delimiter">/*</span>
+<span class="org-comment">         * &#26420;&#32032;&#25299;&#23485;&#65292;&#20294;&#26159;&#21482;&#26377; i &lt; max_right&#65292;&#19988; j = mid * 2 - i &#20301;&#32622;&#30340;&#22238;&#25991;&#20018;&#30340;&#24038;&#36793;&#30028;&#24688;&#22909;&#22312;&#32500;&#25252;&#30340;&#26368;&#21491;&#22238;&#25991;&#23376;&#20018;&#24038;&#36793;&#30028;&#22788;&#26102;</span>
+<span class="org-comment">         * &#25165;&#20250;&#30495;&#27491;&#30340;&#24320;&#22987;&#25299;&#23485;&#65292;&#21542;&#21017;&#36825;&#37324;&#21482;&#20250;&#36816;&#34892;&#19968;&#27425;</span>
+<span class="org-comment">         *            ml            mid             max_right</span>
+<span class="org-comment">         *            |              |              |</span>
+<span class="org-comment">         *            V              V              V</span>
+<span class="org-comment">         * |-----------------------------------------------|</span>
+<span class="org-comment">         *            +----j----+    |    +----i----+</span>
+<span class="org-comment-delimiter">         */</span>
+        <span class="org-keyword">while</span> (b[i - p[i]] == b[i + p[i]])
             p[i] ++ ;
-        <span style="color: #5317ac;">if</span> (i + p[i] &gt; max_right) {   <span style="color: #505050;">// </span><span style="color: #505050;">&#26356;&#26032; max_right &#19982; i &#30340;&#20540;</span>
+        <span class="org-keyword">if</span> (i + p[i] &gt; max_right) {   <span class="org-comment-delimiter">// </span><span class="org-comment">&#26356;&#26032; max_right &#19982; i &#30340;&#20540;</span>
             max_right = i + p[i];
             mid = i;
         }
     }
 }
 
-<span style="color: #005a5f;">int</span> <span style="color: #721045;">main</span>() {
-    scanf(<span style="color: #2544bb;">"%s"</span>, a);
+<span class="org-type">int</span> <span class="org-function-name">main</span>() {
+    scanf(<span class="org-string">"%s"</span>, a);
     n = strlen(a);
     init();
     manacher();
-    <span style="color: #005a5f;">int</span> <span style="color: #00538b;">res</span> = 0;
-    <span style="color: #5317ac;">for</span> (<span style="color: #005a5f;">int</span> <span style="color: #00538b;">i</span> = 0; i &lt; n; ++ i)
+    <span class="org-type">int</span> <span class="org-variable-name">res</span> = 0;
+    <span class="org-keyword">for</span> (<span class="org-type">int</span> <span class="org-variable-name">i</span> = 0; i &lt; n; ++ i)
         res = max(res, p[i] - 1);
-    printf(<span style="color: #2544bb;">"%d\n"</span>, res);
-    <span style="color: #5317ac;">return</span> 0;
+    printf(<span class="org-string">"%d\n"</span>, res);
+    <span class="org-keyword">return</span> 0;
 }
 </pre>
 </div>

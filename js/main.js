@@ -10,6 +10,11 @@ $('body').append(`<div id="nav-btn" onclick="location.href = './index.html'">IDX
 $('body').append(`<div id="top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">TOP ↑</div>`);
 
 // 悬停缩略横线展开目录，固定状态跨页面保留
+// div.table-oof-contents
+// 		div.header-table-of-contents
+// 		    h2
+// 				pin-table-of-contents
+//    div.text-table-of-contents
 const tocTitle = document.querySelector('#table-of-contents > h2');
 if (tocTitle) {
 	const toc = tocTitle.parentElement;
